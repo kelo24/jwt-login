@@ -99,7 +99,11 @@ exports.isAuthenticated = async (req, res, next) => {
             return res.send('Has occurred an error.').redirect('/index/club');
         }
     } else {
-        return res.redirect('signin')
+        if (req.path == '/dash') {
+            return res.redirect('signin')
+        } else {
+            next()
+        }
     }
 }
 
