@@ -53,5 +53,4 @@ jobs:
       with:
         node-version: ${{ matrix.node-version }}
         cache: 'npm'
-    # - run: mkdir scriptingHere
     - run: pm2 restart jwt-login && pm2 save
