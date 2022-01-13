@@ -1,4 +1,4 @@
-name: CI-SFTP
+name: Deploy
  
 # Controls when the action will run. 
 on:
@@ -13,29 +13,6 @@ on:
  
 # A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
-  # This workflow contains a single job called "SFTP"
-  deploy-via-sftp:
-    runs-on: ubuntu-latest
-    steps:
-      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
-      - uses: actions/checkout@v2
-          
-      - name: SFTP Deploy
-        uses: wlixcc/SFTP-Deploy-Action@v1.2.1
-        with:
-          username: kelvin
-          server: 165.227.212.126
-          port: 22 # default is 22
-          ssh_private_key: ${{ secrets.SSH_PRIVATE_KEY }}
- 
-          
-          # will put all file under this path
-          local_path: ./* # default is ./*
-          # files will copy to under remote_path
-          remote_path: /home/kelvin/projects/apps/jwt-login/
-          
-          # sftp args
-          args: '-o ConnectTimeout=5'
 
   build:
 
@@ -53,4 +30,6 @@ jobs:
       with:
         node-version: ${{ matrix.node-version }}
         cache: 'npm'
+    - run: npm ci
+    - run: cp ../../../../.env src/.env
     - run: pm2 restart jwt-login && pm2 save
