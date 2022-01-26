@@ -1,0 +1,36 @@
+name: Auto-deploy
+ 
+on:
+  push:
+    branches: [ master ]
+
+  workflow_dispatch:
+
+jobs:
+
+    ssh-deploy:
+      name: SSH-AUTO-DEPLOY
+      runs-on: ubuntu-latest
+      steps:
+      - name: executing remote ssh commands using ssh key
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USERNAME }}
+          key: ${{ secrets.SSH_KEY }}
+          # script: whoami
+          script: |
+                  cd projects/apps/jwt-login
+                  git pull --rebase origin
+
+    pm2: 
+
+      name: PM2 restart before deploy
+      needs: ssh-deploy
+      runs-on: self-hosted
+      steps:
+      
+      - uses: actions/checkout@v2
+
+      - name: pm2 commands
+        run: pm2 restart test && pm2 save

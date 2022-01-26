@@ -1,109 +1,115 @@
-const bcryptjs = require('bcryptjs');
-const jwt = require('jsonwebtoken');
-
-const conn = require('../database/db');
+// personal libs
+const conn = require('../services/database/db');
 const config = require('../config');
 
-exports.signup = async (req, res) => {
-    try {
-        const { name, username, email, password } = req.body;
-        
-        const hashPass = await bcryptjs.hash(password, 10);
+//helpers
+const jwtHelpers = require('../helpers/jsonwebtoken.helper');
+const bcryptHelpers = require('../helpers/bcryptjs.helper.js');
+const dateHelpers = require('../helpers/date.helper');
 
-        if (req.body) {
-            await conn.query('INSERT INTO USER SET ?', { name, username, email, password: hashPass }, (err, result) => {
+
+exports.signup = async (req, res) => {
+    if (req.body) {
+        try {
+            const {user} = {
+                name: req.body.name,
+                username: req.body.username,
+                email: req.body.email,
+                password: req.body.password
+            }
+
+            const nSalts = 10;
+            const passwordEncrypted = await bcryptHelpers.encrypt(user.password, nSalts);
+
+            conn.query('INSERT INTO USER SET ?', { name: user.name, username: user.username, email: user.email, password: passwordEncrypted }, (err, result) => {
                 if (err) {
                     console.log(err)
-                    return res.send(err)
-                } else {
-                    console.log(result)
-                    if (result.insertId == 0 && result.warningStatus == 0 && result.insertId == 0) {
-                        res.redirect('signin')
-                    }
-                }
-            })
-        } else {
-            res.send('Has been an error, try again later.')
-        }
-        
 
-    } catch (e) {
-        return console.log(e)
+                    return res.send('Has been an error. Try again later. path=\'authController.signup.if.try.conn.if{err}\'')
+                }
+
+                if (result.insertId !== 0 || result.warningStatus !== 0) {
+                    console.log('user couldn\'t be created: ' + result)
+
+                    return res.send('Has been an error. Try again later. path=\'\'')
+                }
+                
+                console.log('User ' + user.username + ' created successfully.')
+                return res.status(200)
+            })
+            
+            res.send('User created successfully. Please go to signin page.')
+            
+        } catch (e) {
+            console.log(e);
+
+            return res.send('Has been an error. Try again later. path=\'authController.signup.if.catch{e}\'')
+        }
+    } else {
+        console.log('req.body is empty or doesn\'t exists: ' + req.body)
+        
+        return res.send('Has been an error. Try again later. path=\'authController.signup.else{}\'')
     }
 }
 
 exports.signin = async (req, res) => {
-    try {
-        const { username, password } = req.body;
-        if (username && password) {
-            conn.query('SELECT * FROM USER WHERE username = ?', [username], async (err, result) => {
-                if (err || result.length == 0 || !(bcryptjs.compare(password, result[0].password))) {
-                    res.redirect('signin')
-                } else {
-                    const user_id = result[0].user_id;
-                    // const userIdHash = await bcryptjs.hash(user_id, 10);
-
-                    const token = jwt.sign({content: user_id}, config.JWT_SECRET, {
-                        expiresIn: config.JWT_TIME_EXPIRES
-                    });
-                    const cookieOptionsJWT = {
-                        expires: new Date(Date.now() + config.JWT_COOKIE_EXPIRES * 24 * 60 * 60 * 1000),
-                        httpOnly: true
-                    };
-
-                    /* const user = {
-                        name: result[0].name,
-                        username: result[0].username,
-                        email: result[0].email
-                    }; */
-
-                    console.log(token)
-
-                    // return token
-                    res.cookie('jwt', token, cookieOptionsJWT);
-                    res.redirect('dash')
-                }
-            });
-            
-        } else {
-            return res.redirect('signin')
-        }
-    } catch (e) {
-        console.log(e)
-        return res.send('Has been an error, try again later.')
-    }
-}
-
-exports.isAuthenticated = async (req, res, next) => {
-    if (req.cookies.jwt) {
+    if (req.body) {
         try {
-            const token = req.cookies.jwt;
-            const { content } = jwt.verify(token, config.JWT_SECRET);
+            const userRequested = {
+                username: req.body.username,
+                password: req.body.password
+            }
 
-            conn.query('SELECT user_id FROM USER WHERE user_id = ?', [content], (err, result) => {
-                if (err || result.length == 0 || !result) {
-                    return res.send('Has occurred an error with auth. You will be redirected to main page.').redirect('/index/club');
-
-                } else {
-                    console.log('This user is authenticated.')
-                    if (req.path !== '/dash') {
-                        res.redirect('dash')
-                    } else {
-                        next()
-                    }
+            conn.query('SELECT * FROM USER WHERE username = ?', [userRequested.username], async (err, result) => {
+                if (err) {
+                    console.log(err)
+                    return res.send('Has been an error. Try again later. path=\'authController.signin.if.try.conn.if{err}\'')
                 }
-            })
+
+                if (!result) {
+                    console.log('result doesn\'t exists or is empty: result')
+                    
+                    return res.send('Has been an error. Try again later.')
+                }
+
+                result = result[0];
+
+                if (await bcryptHelpers.notSame(userRequested.password, result.password)) {
+                    console.log(`Passwords don\'t match: -string insert-: ${userRequested.password} and -password saved-: ${result.password}`)
+
+                    return res.send('Incorrect password. Try again, back.')
+                }
+
+                const userId = result.user_id;
+
+                const tokenTimeExpires = '7d';
+                const token = await jwtHelpers.generateToken({
+                    content: userId
+                }, config.JWT_SECRET, {
+                    expiresIn: tokenTimeExpires
+                });
+
+                console.log(token)
+
+                const nDays = 10;
+                const jwtCookieExpires = dateHelpers.newDate(nDays);
+                const jwtCookieOptions = {
+                    expires: jwtCookieExpires,
+                    httpOnly: true
+                }
+
+                res.cookie('jwt', token, jwtCookieOptions);
+                res.redirect('dash')
+            });
 
         } catch (e) {
             console.log(e);
-            return res.send('Has occurred an error.').redirect('/index/club');
+            return res.send('Has been an error. Try again later. path=\'authController.signin.if.catch{e}\'')
         }
     } else {
-        if (req.path == '/dash') {
-            return res.redirect('signin')
-        } else {
-            next()
-        }
+        console.log('req.body doesn\'t exists or is empty: ' + req.body)
+
+        return res.send('Has been an error. Try again later. path=\'authController.signin.else{}\'')
     }
 }
 
@@ -111,8 +117,6 @@ exports.logout = async(req, res) => {
     if (req.cookies.jwt) {
         res.clearCookie('jwt');
         return res.redirect('/index/club')
-    } else {
-        return res.redirect('signin')
     }
-    // res.clearCookie('user');
+    res.redirect('signin')
 }
