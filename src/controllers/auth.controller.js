@@ -98,7 +98,13 @@ exports.signin = async (req, res) => {
                     httpOnly: true
                 }
 
+                /* const user = {
+                    username: result.username,
+                    email: result.email
+                }; */
+
                 res.cookie('jwt', token, jwtCookieOptions);
+
                 res.redirect('dash')
             });
 
@@ -115,8 +121,11 @@ exports.signin = async (req, res) => {
 
 exports.logout = async(req, res) => {
     if (req.cookies.jwt) {
+
         res.clearCookie('jwt');
+        
         return res.redirect('/index/club')
     }
+
     res.redirect('signin')
 }

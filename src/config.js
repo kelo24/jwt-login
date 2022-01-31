@@ -13,9 +13,7 @@ const config = {
     SERVER_URL: process.env.SERVER_URL,
 
     //JWT
-    JWT_SECRET: process.env.JWT_SECRET,
-    JWT_TIME_EXPIRES: process.env.JWT_TIME_EXPIRES,
-    JWT_COOKIE_EXPIRES: process.env.JWT_COOKIE_EXPIRES
+    JWT_SECRET: process.env.JWT_SECRET
 }
 
 module.exports = config

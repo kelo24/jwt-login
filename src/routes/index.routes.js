@@ -9,7 +9,7 @@ router.get('/', (req, res) => {
 });
 
 // AUTHENTICATION ROUTES 
-router.use('/', require('../routes/Authentication.routes'));
+router.use('/', require('./authentication.routes'));
 
 
 
