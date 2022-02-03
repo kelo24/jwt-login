@@ -61,49 +61,62 @@ exports.signin = async (req, res) => {
             }
 
             conn.query('SELECT * FROM USER WHERE username = ?', [userRequested.username], async (err, result) => {
+
+                result = result[0];
+
                 if (err) {
                     console.log(err)
                     return res.send('Has been an error. Try again later. path=\'authController.signin.if.try.conn.if{err}\'')
                 }
+                // no server's mistakes
 
                 if (!result) {
                     console.log('result doesn\'t exists or is empty: result')
                     
                     return res.send('Has been an error. Try again later.')
                 }
-
-                result = result[0];
-
+                // result exists
+                
                 if (await bcryptHelpers.notSame(userRequested.password, result.password)) {
                     console.log(`Passwords don\'t match: -string insert-: ${userRequested.password} and -password saved-: ${result.password}`)
 
                     return res.send('Incorrect password. Try again, back.')
                 }
+                // user logged
+                
+                // const userId = result.user_id;
 
-                const userId = result.user_id;
-
-                const tokenTimeExpires = '7d';
-                const token = await jwtHelpers.generateToken({
-                    content: userId
+                const user = {
+                    username: result.username,
+                    email: result.email
+                };
+                
+                const userPrefix = result.user_id.substring(0, 2); // value = 'U-' for users
+                
+                const authorizationToken = await jwtHelpers.generateToken({
+                    content: userPrefix
                 }, config.JWT_SECRET, {
-                    expiresIn: tokenTimeExpires
+                    expiresIn: '7d'
                 });
 
-                console.log(token)
+                const authenticationToken = await jwtHelpers.generateToken({
+                    content: user
+                }, config.JWT_SECRET, {
+                    expiresIn: '7d'
+                });
 
-                const nDays = 10;
-                const jwtCookieExpires = dateHelpers.newDate(nDays);
-                const jwtCookieOptions = {
-                    expires: jwtCookieExpires,
+                // console.log(authorizationToken)
+
+                const nDays = 7;
+                const cookiesExpires = dateHelpers.newExpireDate(nDays);
+                const cookiesOptions = {
+                    expires: cookiesExpires,
                     httpOnly: true
                 }
 
-                /* const user = {
-                    username: result.username,
-                    email: result.email
-                }; */
-
-                res.cookie('jwt', token, jwtCookieOptions);
+                res.cookie('auth_o', authorizationToken, cookiesOptions);
+                res.cookie('auth_e', authenticationToken, cookiesOptions);
+                res.cookie('logged', 'true', cookiesOptions) // false authorization cookie
 
                 res.redirect('dash')
             });
@@ -120,12 +133,15 @@ exports.signin = async (req, res) => {
 }
 
 exports.logout = async(req, res) => {
-    if (req.cookies.jwt) {
+    if (req.cookies.auth_o || req.cookies.auth_e || req.cookies.logged) {
 
-        res.clearCookie('jwt');
+        res.clearCookie('auth_o');
+        res.clearCookie('auth_e');
+        res.clearCookie('logged');
         
         return res.redirect('/index/club')
     }
 
     res.redirect('signin')
 }
+
