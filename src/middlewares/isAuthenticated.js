@@ -10,38 +10,38 @@ const isAuthenticated = async (req, res, next) => {
     if (req.cookies.auth_o && req.cookies.auth_e && req.cookies.logged) {
         try {
             const authorizationToken = req.cookies.auth_o;
-            const contentAuthorizationToken = await jwtHelpers.verifyToken(authorizationToken, config.JWT_SECRET);
+            const userPrefix = await jwtHelpers.verifyToken(authorizationToken, config.JWT_SECRET);
 
             const authenticationToken = req.cookies.auth_e;
-            const contentAuthenticationToken = await jwtHelpers.verifyToken(authenticationToken, config.JWT_SECRET);
+            const userInfo = await jwtHelpers.verifyToken(authenticationToken, config.JWT_SECRET);
 
             const loginConfirmation = req.cookies.logged;
-            const contentLoginConfirmation = await jwtHelpers.verifyToken(loginConfirmation, config.JWT_SECRET);
+            loginConfirmation = await jwtHelpers.verifyToken(loginConfirmation, config.JWT_SECRET);
 
-            if (contentLoginConfirmation == false) {
+            if (loginConfirmation == false) {
                 
-                console.log('False authorization cookie modified: ' + contentLoginConfirmation);
+                console.log('False authorization cookie modified: ' + loginConfirmation);
 
                 // return res.send('The authorization cookie has been modified, please don\'t, manipulate it')
                 return res.redirect('logout')
             }
             // false authorization cookie is true
 
-            if (!contentAuthorizationToken) {
-                console.log('Not a user: ' + contentAuthorizationToken)
+            if (!userPrefix || userInfo) {
+                console.log('Is not a user: ' + userPrefix)
 
                 return res.send('Has been an error. Try again later.')
             }
             // contentAuthorizationToken (userPrefix) exists
 
-            if (!contentAuthenticationToken) {
-                console.log('user field is empty: ' + contentAuthenticationToken)
+            if (!userInfo) {
+                console.log('user field is empty: ' + userInfo)
 
                 return res.send('Has been an error. Try again later.')
             }
             // contentAuthenticationToken (user) exists
 
-            conn.query('SELECT username FROM USER WHERE username = ?', [contentAuthenticationToken.username], (err, result) => {
+            conn.query('SELECT username FROM USER WHERE username = ?', [userInfo.username], (err, result) => {
                 if (err) {
                     console.log(err)
                     return res.send('Has been an error on the server. Try again later. path=\'isAuthenticated.if.try.conn.if{err}\'')
