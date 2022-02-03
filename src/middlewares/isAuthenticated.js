@@ -16,7 +16,6 @@ const isAuthenticated = async (req, res, next) => {
             const userInfo = await jwtHelpers.verifyToken(authenticationToken, config.JWT_SECRET);
 
             const loginConfirmation = req.cookies.logged;
-            loginConfirmation = await jwtHelpers.verifyToken(loginConfirmation, config.JWT_SECRET);
 
             if (loginConfirmation == false) {
                 
@@ -27,7 +26,7 @@ const isAuthenticated = async (req, res, next) => {
             }
             // false authorization cookie is true
 
-            if (!userPrefix || userInfo) {
+            if (!userPrefix || userPrefix !== 'U-') {
                 console.log('Is not a user: ' + userPrefix)
 
                 return res.send('Has been an error. Try again later.')
