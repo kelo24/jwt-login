@@ -114,8 +114,11 @@ exports.signin = async (req, res) => {
                     httpOnly: true
                 }
 
+                res.cookie('auth_e', authenticationToken, {
+                    expires: cookiesExpires,
+                    httpOnly: false
+                });
                 res.cookie('auth_o', authorizationToken, cookiesOptions);
-                res.cookie('auth_e', authenticationToken, cookiesOptions);
                 res.cookie('logged', 'true', cookiesOptions) // false authorization cookie
 
                 res.redirect('dash')
