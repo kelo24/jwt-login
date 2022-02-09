@@ -40,7 +40,7 @@ const isAuthenticated = async (req, res, next) => {
             }
             // contentAuthenticationToken (user) exists
 
-            conn.query('SELECT username FROM USER WHERE username = ?', [userInfo.username], (err, result) => {
+            conn.query('SELECT username FROM USERS WHERE username = ?', [userInfo.username], (err, result) => {
                 if (err) {
                     console.log(err)
                     return res.send('Has been an error on the server. Try again later. path=\'isAuthenticated.if.try.conn.if{err}\'')

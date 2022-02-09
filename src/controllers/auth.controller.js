@@ -11,7 +11,7 @@ const dateHelpers = require('../helpers/date.helper');
 exports.signup = async (req, res) => {
     if (req.body) {
         try {
-            const {user} = {
+            const user = {
                 name: req.body.name,
                 username: req.body.username,
                 email: req.body.email,
@@ -21,7 +21,7 @@ exports.signup = async (req, res) => {
             const nSalts = 10;
             const passwordEncrypted = await bcryptHelpers.encrypt(user.password, nSalts);
 
-            conn.query('INSERT INTO USER SET ?', { name: user.name, username: user.username, email: user.email, password: passwordEncrypted }, (err, result) => {
+            conn.query('INSERT INTO USERS SET ?', { name: user.name, username: user.username, email: user.email, password: passwordEncrypted }, (err, result) => {
                 if (err) {
                     console.log(err)
 
@@ -31,7 +31,7 @@ exports.signup = async (req, res) => {
                 if (result.insertId !== 0 || result.warningStatus !== 0) {
                     console.log('user couldn\'t be created: ' + result)
 
-                    return res.send('Has been an error. Try again later. path=\'\'')
+                    return res.send('Has been an error. Try again later. path=\'authController.signup.if.try.conn.if(resultInsertId&&resultWarningStatus)\'')
                 }
                 
                 console.log('User ' + user.username + ' created successfully.')
@@ -60,10 +60,10 @@ exports.signin = async (req, res) => {
                 password: req.body.password
             }
 
-            conn.query('SELECT * FROM USER WHERE username = ?', [userRequested.username], async (err, result) => {
-
+            conn.query('SELECT * FROM USERS WHERE username = ?', [userRequested.username], async (err, result) => {
+                
                 result = result[0];
-
+                
                 if (err) {
                     console.log(err)
                     return res.send('Has been an error. Try again later. path=\'authController.signin.if.try.conn.if{err}\'')
@@ -71,7 +71,7 @@ exports.signin = async (req, res) => {
                 // no server's mistakes
 
                 if (!result) {
-                    console.log('result doesn\'t exists or is empty: result')
+                    console.log('result doesn\'t exists or is empty: ' + result)
                     
                     return res.send('Has been an error. Try again later.')
                 }

@@ -18,7 +18,7 @@ pool.getConnection((err, conn) => {
             console.log('DATABASE CONNECTION WAS CLOSED');
         }
         if (err.code === 'ER_CONN_COUNT_ERROR') {
-            console.log('DATABASE HAS TO MANY CONNECTIONS');
+            console.log('DATABASE HAS TOO MANY CONNECTIONS');
         }
         if (err.code === 'ECONNREFUSED') {
             console.log('DATABASE CONNECTION WAS REFUSED');
