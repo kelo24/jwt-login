@@ -5,8 +5,7 @@
   "main": "index.js",
   "scripts": {
     "start": "node src/index.js",
-    "dev": "nodemon src/index.js",
-    "b-master": "git checkout master && pm2 delete jwt-login && pm2 start src/index.js --name=jwt-login"
+    "dev": "nodemon src/index.js"
   },
   "keywords": [],
   "author": "",
