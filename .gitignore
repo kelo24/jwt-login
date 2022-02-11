@@ -1,6 +1,5 @@
 # folders
-node_modules
+
 
 # archives
-.env
 jwt-ver.code-workspace
