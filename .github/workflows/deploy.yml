@@ -33,5 +33,4 @@ jobs:
       - uses: actions/checkout@v2
 
       - name: pm2 commands
-        # run: pm2 reload s-sc
-        run: echo Hi
+        run: pm2 reload s-sc
