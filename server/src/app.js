@@ -9,7 +9,7 @@ const app = express(); // app listen
 
 // settings
 app.set('port', config.SERVER_PORT || 8080); // port
-app.set('json spaces', 2);
+app.set('json spaces', 2); // json spaces
 
 // middlewares
 app.use(express.urlencoded({ extended: true })); //body-parser in express
