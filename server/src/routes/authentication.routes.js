@@ -3,26 +3,41 @@ const path = require('path');
 
 const router = Router();
 
-// MIDDLEWARES
-const isAuthenticated = require('../middlewares/isAuthenticated');
+// middlewares
+const { isAuthenticated, isNotAuthenticated } = require('../middlewares/auth.middleware');
 
-// CONTROLLERS
+// controllers
 const authController = require('../controllers/auth.controller');
 
 // GET
-router.get('/signin', isAuthenticated, (req, res) => {
+router.get('/signin', isNotAuthenticated, (req, res) => {
 
-    res.sendFile(path.join(__dirname, '../public/html/signin.html'))
-}); //signin
+    // res.sendFile(path.join(__dirname, '../public/html/signin.html'));
+    res.send({
+        method: 'GET',
+        route: '/signin',
+        message: 'Render signin.'
+    });
+}); // signin
 
-router.get('/signup', isAuthenticated, (req, res) => {
+router.get('/signup', isNotAuthenticated, (req, res) => {
 
-    res.sendFile(path.join(__dirname, '../public/html/signup.html'))
-}); //signup
+    // res.sendFile(path.join(__dirname, '../public/html/signup.html'))
+    res.send({
+        method: 'GET',
+        route: '/signup',
+        message: 'Render signup.'
+    });
+}); // signup
 
 router.get('/dash', isAuthenticated, (req, res) => {
 
-    res.sendFile(path.join(__dirname, '../public/html/dash.html'))
+    // res.sendFile(path.join(__dirname, '../public/html/dash.html'));
+    res.send({
+        method: 'GET',
+        route: '/dash',
+        message: 'Render dash.'
+    })
 }); // dashboard
 
 router.get('/logout', authController.logout); // logout

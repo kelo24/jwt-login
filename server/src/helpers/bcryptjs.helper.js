@@ -6,10 +6,9 @@ exports.encrypt = async (string, nSalts) => {
     return hash
 }
 
-exports.notSame = async (string, hash) => {
+exports.match = async (string, hash) => {
     const response = await bcryptjs.compare(string, hash);
 
-    if (response == true) return  false;
-    if (response == false) return true;
+    return response
 }
 

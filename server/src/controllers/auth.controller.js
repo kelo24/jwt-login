@@ -25,30 +25,31 @@ exports.signup = async (req, res) => {
                 if (err) {
                     console.log(err)
 
-                    return res.send('Has been an error. Try again later. path=\'authController.signup.if.try.conn.if{err}\'')
+                    return res.send({ err: err });
                 }
 
                 if (result.insertId !== 0 || result.warningStatus !== 0) {
-                    console.log('user couldn\'t be created: ' + result)
 
-                    return res.send('Has been an error. Try again later. path=\'authController.signup.if.try.conn.if(resultInsertId&&resultWarningStatus)\'')
+                    console.log('user couldn\'t be created: ' + result);
+
+                    return res.send({ message: 'user couldn\'t be created. try again' });
                 }
                 
-                console.log('User ' + user.username + ' created successfully.')
-                return res.status(200)
+                console.log('User ' + user.username + ' created successfully.');
+                return res.status(200);
             })
             
-            res.send('User created successfully. Please go to signin page.')
+            res.send({ message: 'User created successfully. Redirect to signin.' });
             
         } catch (e) {
             console.log(e);
 
-            return res.send('Has been an error. Try again later. path=\'authController.signup.if.catch{e}\'')
+            return res.send({ err: e });
         }
     } else {
-        console.log('req.body is empty or doesn\'t exists: ' + req.body)
+        console.log('req.body is empty or doesn\'t exists: ' + req.body);
         
-        return res.send('Has been an error. Try again later. path=\'authController.signup.else{}\'')
+        return res.send({ message: 'req.body is empty or doesn\'t exists' });
     }
 }
 
@@ -66,21 +67,21 @@ exports.signin = async (req, res) => {
                 
                 if (err) {
                     console.log(err)
-                    return res.send('Has been an error. Try again later. path=\'authController.signin.if.try.conn.if{err}\'')
+                    return res.send({ err: err });
                 }
                 // no server's mistakes
 
                 if (!result) {
-                    console.log('result doesn\'t exists or is empty: ' + result)
+                    console.log('user doesn\'t exists: ' + result)
                     
-                    return res.send('Has been an error. Try again later.')
+                    return res.send({ message: 'user doesn\'t exists. try again' });
                 }
                 // result exists
                 
-                if (await bcryptHelpers.notSame(userRequested.password, result.password)) {
+                if (!(await bcryptHelpers.match(userRequested.password, result.password))) {
                     console.log(`Passwords don\'t match: -string insert-: ${userRequested.password} and -password saved-: ${result.password}`)
 
-                    return res.send('Incorrect password. Try again, back.')
+                    return res.send({ message: 'Incorrect password. Try again.' });
                 }
                 // user logged
                 
@@ -121,17 +122,18 @@ exports.signin = async (req, res) => {
                 res.cookie('auth_o', authorizationToken, cookiesOptions);
                 res.cookie('logged', 'true', cookiesOptions) // false authorization cookie
 
-                res.redirect('dash')
+                // res.redirect('dash')
+                res.send({ message: 'user logged. Redirect to dash.' });
             });
 
         } catch (e) {
             console.log(e);
-            return res.send('Has been an error. Try again later. path=\'authController.signin.if.catch{e}\'')
+            return res.send({ err: e });
         }
     } else {
         console.log('req.body doesn\'t exists or is empty: ' + req.body)
 
-        return res.send('Has been an error. Try again later. path=\'authController.signin.else{}\'')
+        return res.send({ message: 'req.body doesn\'t exists or is empty. Redirect to signin' });
     }
 }
 
@@ -142,9 +144,11 @@ exports.logout = async(req, res) => {
         res.clearCookie('auth_e');
         res.clearCookie('logged');
         
-        return res.redirect('/index/club')
+        // return res.redirect('/index/club')
+        return res.send({message: 'user logged out. Redirect to index.'})
     }
 
-    res.redirect('signin')
+    // res.redirect('signin')
+    res.send({message: 'Redirect to signin.'})
 }
 
