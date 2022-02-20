@@ -1,6 +1,6 @@
 // personal libs
 const conn = require('../services/database/db');
-const config = require('../config');
+const config = require('../../config/config');
 
 //helpers
 const jwtHelpers = require('../helpers/jsonwebtoken.helper');

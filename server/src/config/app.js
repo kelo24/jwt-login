@@ -24,7 +24,7 @@ app.use(cors({
 })); // cors for React
 
 // routes
-app.use(config.SERVER_URL, require('./routes/index.routes')); // routes
+app.use(config.SERVER_URL, require('../api/routes/index.routes')); // routes
 
 // static files
 // app.use(config.SERVER_URL + '/view-files', express.static(path.join(__dirname, 'public'))); // public
