@@ -8,7 +8,7 @@ const config = require('./config'); // environment variables
 const app = express(); // app listen
 
 // settings
-app.set('port', config.SERVER_PORT || 8080); // port
+app.set('port', config.SERVER_PORT || 8081); // port
 app.set('json spaces', 2); // json spaces
 
 // middlewares
@@ -17,7 +17,7 @@ app.use(express.json()); // json
 app.use(cookieParser()); // cookie-parser
 app.use(morgan('dev')); // morgan
 app.use(cors({
-    origin: ['http://localhost:8081'],
+    origin: ['http://localhost:8080'],
     methods: ['GET', 'POST'],
     credentials: true,
     optionsSuccessStatus: 200
