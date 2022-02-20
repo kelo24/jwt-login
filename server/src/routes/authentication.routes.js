@@ -10,15 +10,15 @@ const { isAuthenticated, isNotAuthenticated } = require('../middlewares/auth.mid
 const authController = require('../controllers/auth.controller');
 
 // GET
-router.get('/signin', isNotAuthenticated, (req, res) => {
+router.get('/login', isNotAuthenticated, (req, res) => {
 
     // res.sendFile(path.join(__dirname, '../public/html/signin.html'));
     res.send({
         method: 'GET',
-        route: '/signin',
-        message: 'Render signin.'
+        route: '/login',
+        message: 'Render login.'
     });
-}); // signin
+}); // login
 
 router.get('/signup', isNotAuthenticated, (req, res) => {
 
@@ -45,6 +45,6 @@ router.get('/logout', authController.logout); // logout
 // POST
 router.post('/signup', authController.signup); // signup
 
-router.post('/signin', authController.signin); // signin
+router.post('/login', authController.login); // login
 
 module.exports = router

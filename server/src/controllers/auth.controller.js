@@ -39,7 +39,7 @@ exports.signup = async (req, res) => {
                 return res.status(200);
             })
             
-            res.send({ message: 'User created successfully. Redirect to signin.' });
+            res.send({ message: 'User created successfully. Redirect to login page.' });
             
         } catch (e) {
             console.log(e);
@@ -53,7 +53,7 @@ exports.signup = async (req, res) => {
     }
 }
 
-exports.signin = async (req, res) => {
+exports.login = async (req, res) => {
     if (req.body) {
         try {
             const userRequested = {
@@ -133,7 +133,7 @@ exports.signin = async (req, res) => {
     } else {
         console.log('req.body doesn\'t exists or is empty: ' + req.body)
 
-        return res.send({ message: 'req.body doesn\'t exists or is empty. Redirect to signin' });
+        return res.send({ message: 'req.body doesn\'t exists or is empty. Redirect to login page' });
     }
 }
 
@@ -148,7 +148,7 @@ exports.logout = async(req, res) => {
         return res.send({message: 'user logged out. Redirect to index.'})
     }
 
-    // res.redirect('signin')
-    res.send({message: 'Redirect to signin.'})
+    // res.redirect('login')
+    res.send({message: 'Redirect to login page.'})
 }
 

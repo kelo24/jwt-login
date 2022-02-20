@@ -34,7 +34,7 @@ exports.isAuthenticated = async (req, res, next) => {
 
                 // return res.send('Has been an error. Try again later.')
                 return res.send({
-                    message: 'Is not a user. Redirect to signin.'
+                    message: 'Is not a user. Redirect to login page.'
                 });
             }
             // contentAuthorizationToken (userPrefix) exists
@@ -44,7 +44,7 @@ exports.isAuthenticated = async (req, res, next) => {
 
                 // return res.send('Has been an error. Try again later.');
                 return res.send({
-                    message: 'user field is empty. Redirect to signin.'
+                    message: 'user field is empty. Redirect to login page.'
                 });
             }
             // contentAuthenticationToken (user) exists
@@ -110,7 +110,7 @@ exports.verifyIntegrityCookiesAuth = async (req, res, cookies) => {
     exists(cookies.auth_o);
     exists(cookies.logged);
 
-    if (cookiesCount == 0) return res.send({ message: 'redirect to signin' }); // assuming it come from isAuthenticated
+    if (cookiesCount == 0) return res.send({ message: 'redirect to login page' }); // assuming it come from isAuthenticated
     if (cookiesCount == 1 || cookiesCount == 2) return res.send({ message: 'redirect to logout.' });
     if (cookiesCount == 3) return res.send({ message: 'redirect to dash' }); // assuming it come from isNotAuthenticated
 }
