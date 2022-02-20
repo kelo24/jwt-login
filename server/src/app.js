@@ -17,7 +17,7 @@ app.use(express.json()); // json
 app.use(cookieParser()); // cookie-parser
 app.use(morgan('dev')); // morgan
 app.use(cors({
-    origin: ['http://localhost:8080'],
+    origin: ['http://localhost:8080', 'http://localhost'],
     methods: ['GET', 'POST'],
     credentials: true,
     optionsSuccessStatus: 200

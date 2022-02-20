@@ -10,7 +10,7 @@ router.get('/', (req, res) => {
         method: 'GET',
         route: '/',
         message: 'Render index.'
-    })
+    });
 
 }); // index.html will be replace by React
 
