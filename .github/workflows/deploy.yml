@@ -21,7 +21,7 @@ jobs:
           # script: whoami
           script: |
                   cd projects/apps/jwt-login
-                  git pull --rebase origin
+                  git pull --all origin
 
     pm2: 
 
