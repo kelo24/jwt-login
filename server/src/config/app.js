@@ -4,7 +4,7 @@ const path = require('path'); // path
 const morgan = require('morgan'); // morgan
 const cors = require('cors'); // cors
 
-const config = require('./config'); // environment variables
+const config = require('./env'); // environment variables
 const app = express(); // app listen
 
 // settings

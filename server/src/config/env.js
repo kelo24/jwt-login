@@ -1,6 +1,6 @@
 require('dotenv').config({ path: '.env' })
 
-const config = {
+const env = {
     // DATABASE
     DB_PORT: process.env.DB_PORT,
     DB_USER: process.env.DB_USER,
@@ -16,4 +16,4 @@ const config = {
     JWT_SECRET: process.env.JWT_SECRET
 }
 
-module.exports = config
+module.exports = env

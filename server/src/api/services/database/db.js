@@ -1,7 +1,7 @@
 const mysql = require('mysql2');
 const { promisify } = require('util');
 
-const config = require('../../../config/config');
+const config = require('../../../config/env');
 
 const pool = mysql.createPool({
     host: config.DB_HOST,
