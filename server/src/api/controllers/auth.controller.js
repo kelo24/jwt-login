@@ -1,5 +1,5 @@
 // personal libs
-const conn = require('../services/database/db');
+const conn = require('../../config/database/db');
 const config = require('../../config/env');
 
 //helpers

@@ -1,6 +1,6 @@
 const express = require('express'); // express
 const cookieParser = require('cookie-parser'); // cookie-parser
-const path = require('path'); // path
+// const path = require('path'); // path
 const morgan = require('morgan'); // morgan
 const cors = require('cors'); // cors
 
