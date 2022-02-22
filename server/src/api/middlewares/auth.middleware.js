@@ -1,6 +1,6 @@
 // personal libs
 const conn = require('../../config/database/db');
-const config = require('../../config/env');
+const env = require('../../config/env');
 
 // helpers
 const jwtHelpers = require('../helpers/jsonwebtoken.helper');
@@ -10,10 +10,10 @@ exports.isAuthenticated = async (req, res, next) => {
     if (req.cookies.auth_o && req.cookies.auth_e && req.cookies.logged) {
         try {
             const authorizationToken = req.cookies.auth_o;
-            const userPrefix = await jwtHelpers.verifyToken(authorizationToken, config.JWT_SECRET);
+            const userPrefix = await jwtHelpers.verifyToken(authorizationToken, env.JWT_SECRET);
 
             const authenticationToken = req.cookies.auth_e;
-            const userInfo = await jwtHelpers.verifyToken(authenticationToken, config.JWT_SECRET);
+            const userInfo = await jwtHelpers.verifyToken(authenticationToken, env.JWT_SECRET);
 
             const loginConfirmation = req.cookies.logged;
 
