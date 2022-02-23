@@ -1,6 +1,7 @@
 // personal libs
-const conn = require('../services/database/db');
-const config = require('../../config/config');
+const conn = require('../../../config/database/db');
+// const env = require('../../config/env');
+const env = require('../../../config/env');
 
 //helpers
 const jwtHelpers = require('../helpers/jsonwebtoken.helper');
@@ -96,13 +97,13 @@ exports.login = async (req, res) => {
                 
                 const authorizationToken = await jwtHelpers.generateToken({
                     content: userPrefix
-                }, config.JWT_SECRET, {
+                }, env.JWT_SECRET, {
                     expiresIn: '7d'
                 });
 
                 const authenticationToken = await jwtHelpers.generateToken({
                     content: user
-                }, config.JWT_SECRET, {
+                }, env.JWT_SECRET, {
                     expiresIn: '7d'
                 });
 

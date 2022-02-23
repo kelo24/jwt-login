@@ -1,14 +1,14 @@
 const mysql = require('mysql2');
 const { promisify } = require('util');
 
-const config = require('../../../config/config');
+const env = require('../env');
 
 const pool = mysql.createPool({
-    host: config.DB_HOST,
-    port: config.DB_PORT,
-    user: config.DB_USER,
-    password: config.DB_PASS,
-    database: config.DB_NAME,
+    host: env.DB_HOST,
+    port: env.DB_PORT,
+    user: env.DB_USER,
+    password: env.DB_PASS,
+    database: env.DB_NAME,
     connectionLimit: 10
 });
 

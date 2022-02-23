@@ -1,6 +1,6 @@
 # folders
 node_modules
-src/api/public
+src/api/v1/public
 
 # archives
 .env
