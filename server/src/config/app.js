@@ -5,7 +5,7 @@ const morgan = require('morgan'); // morgan
 const cors = require('cors'); // cors
 
 const env = require('./env'); // environment variables
-const app = express(); // app listen
+const app = express(); // init app
 
 // settings
 app.set('port', env.SERVER_PORT || 8081); // port
@@ -24,7 +24,7 @@ app.use(cors({
 })); // cors for React
 
 // v1.routes
-app.use(env.SERVER_URL, require('../api/v1/routes/index.routes')); // routes
+app.use(`${env.SERVER_URL}/v1`, require('../api/v1/routes/index.routes'));
 
 // static files
 // app.use(env.SERVER_URL + '/view-files', express.static(path.join(__dirname, 'public'))); // public
