@@ -1,6 +1,7 @@
 // personal libs
-const conn = require('../../config/database/db');
-const env = require('../../config/env');
+const conn = require('../../../config/database/db');
+// const env = require('../../config/env');
+const env = require('../../../config/env');
 
 //helpers
 const jwtHelpers = require('../helpers/jsonwebtoken.helper');

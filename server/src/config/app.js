@@ -23,8 +23,8 @@ app.use(cors({
     optionsSuccessStatus: 200
 })); // cors for React
 
-// routes
-app.use(env.SERVER_URL, require('../api/routes/index.routes')); // routes
+// v1.routes
+app.use(env.SERVER_URL, require('../api/v1/routes/index.routes')); // routes
 
 // static files
 // app.use(env.SERVER_URL + '/view-files', express.static(path.join(__dirname, 'public'))); // public
