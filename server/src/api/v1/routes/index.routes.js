@@ -5,14 +5,14 @@ const router = Router();
 
 // INDEX - main page
 router.get('/', (req, res) => {
-    // res.sendFile(path.join(__dirname, '../public/html/index.html'));
+    
     res.send({
         method: 'GET',
-        route: '/',
-        message: 'Render index.'
+        route: '/api/v1',
+        message: 'Welcome to main page.'
     });
 
-}); // index.html will be replace by React
+});
 
 // AUTHENTICATION ROUTES 
 router.use('/', require('./authentication.routes'));

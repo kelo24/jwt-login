@@ -12,7 +12,6 @@ const authController = require('../controllers/auth.controller');
 // GET
 router.get('/login', isNotAuthenticated, (req, res) => {
 
-    // res.sendFile(path.join(__dirname, '../public/html/signin.html'));
     res.send({
         method: 'GET',
         route: '/login',
@@ -20,22 +19,20 @@ router.get('/login', isNotAuthenticated, (req, res) => {
     });
 }); // login
 
-router.get('/signup', isNotAuthenticated, (req, res) => {
+router.get('/register', isNotAuthenticated, (req, res) => {
 
-    // res.sendFile(path.join(__dirname, '../public/html/signup.html'))
     res.send({
         method: 'GET',
-        route: '/signup',
-        message: 'Render signup.'
+        route: '/register',
+        message: 'Render register.'
     });
-}); // signup
+}); // register
 
-router.get('/dash', isAuthenticated, (req, res) => {
+router.get('/dashboard', isAuthenticated, (req, res) => {
 
-    // res.sendFile(path.join(__dirname, '../public/html/dash.html'));
     res.send({
         method: 'GET',
-        route: '/dash',
+        route: '/dashboard',
         message: 'Render dash.'
     })
 }); // dashboard
@@ -43,7 +40,7 @@ router.get('/dash', isAuthenticated, (req, res) => {
 router.get('/logout', authController.logout); // logout
 
 // POST
-router.post('/signup', authController.signup); // signup
+router.post('/register', authController.register); // register
 
 router.post('/login', authController.login); // login
 
