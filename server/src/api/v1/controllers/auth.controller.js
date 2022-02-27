@@ -90,14 +90,13 @@ exports.login = async (req, res) => {
                 password: req.body.password
             }
 
-            conn.query('SELECT * FROM USERS WHERE username = ?', [userRequested.username], async (err, result) => {
-                
+            const result = conn.query('SELECT * FROM USERS WHERE username = ?', [userRequested.username], async (err, result) => {
+
                 result = result[0];
-                
+
                 if (err) {
 
                     // console.log(err);
-
                     return res.send({
                         method: 'POST',
                         route: '/api/v1/login',
@@ -106,11 +105,9 @@ exports.login = async (req, res) => {
                     });
                 }
                 // no database's mistakes
-
                 if (!result) {
 
                     // console.log(result)
-                    
                     return res.send({
                         method: 'POST',
                         route: '/api/v1/login',
@@ -119,11 +116,9 @@ exports.login = async (req, res) => {
                     });
                 }
                 // result (user) exists
-                
                 if (!(await bcryptHelpers.match(userRequested.password, result.password))) {
-                    
-                    // console.log(userRequested.password + '!==' + result.password);
 
+                    // console.log(userRequested.password + '!==' + result.password);
                     return res.send({
                         method: 'POST',
                         route: '/api/v1/login',
@@ -132,57 +127,53 @@ exports.login = async (req, res) => {
                     });
                 }
                 // user logged
-            
-                return result
-            });
-
-
-            const userPrefix = result.user_id.substring(0, 2);
-
-            const user = {
-                username: result.username,
-                email: result.email
-            };
-
-            
-            const authorizationToken = await jwtHelpers.generateToken({
-                content: userPrefix
-            }, env.JWT_SECRET, {
-                expiresIn: '7d'
-            });
-
-            const authenticationToken = await jwtHelpers.generateToken({
-                content: user
-            }, env.JWT_SECRET, {
-                expiresIn: '7d'
-            });
-
-
-            const nDays = 7;
-            const cookiesExpires = dateHelpers.newExpireDate(nDays);
-            const cookiesOptions = {
-                expires: cookiesExpires,
-                httpOnly: true
-            };
-
-            res.cookie('auth_e', authenticationToken, {
-                expires: cookiesExpires,
-                httpOnly: false
-            });
-            res.cookie('auth_o', authorizationToken, cookiesOptions);
-            res.cookie('logged', 'true', cookiesOptions); // false authorization cookie
-
-
-            res.status(200).send({
-                method: 'POST',
-                route: '/api/v1/login',
-                message: 'user logged successfully. Redirect to dashboard.',
-                response: 'OK.'
+                
+                const userPrefix = result.user_id.substring(0, 2);
+                const user = {
+                    username: result.username,
+                    email: result.email
+                };
+    
+                
+                const authorizationToken = await jwtHelpers.generateToken({
+                    content: userPrefix
+                }, env.JWT_SECRET, {
+                    expiresIn: '7d'
+                });
+    
+                const authenticationToken = await jwtHelpers.generateToken({
+                    content: user
+                }, env.JWT_SECRET, {
+                    expiresIn: '7d'
+                });
+    
+    
+                const nDays = 7;
+                const cookiesExpires = dateHelpers.newExpireDate(nDays);
+                const cookiesOptions = {
+                    expires: cookiesExpires,
+                    httpOnly: true
+                };
+    
+                res.cookie('auth_e', authenticationToken, {
+                    expires: cookiesExpires,
+                    httpOnly: false
+                });
+                res.cookie('auth_o', authorizationToken, cookiesOptions);
+                res.cookie('logged', 'true', cookiesOptions); // false authorization cookie
+    
+    
+                res.status(200).send({
+                    method: 'POST',
+                    route: '/api/v1/login',
+                    message: 'user logged successfully. Redirect to dashboard.',
+                    response: 'OK.'
+                });
             });
 
         } catch (e) {
 
-            // console.log(e);
+            console.log(e);
             
             return res.send({
                 method: 'POST',
