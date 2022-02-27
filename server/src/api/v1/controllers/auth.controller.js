@@ -24,38 +24,61 @@ exports.register = async (req, res) => {
             conn.query('INSERT INTO USERS SET ?', { name: user.name, username: user.username, email: user.email, password: passwordEncrypted }, (err, result) => {
                 if (err) {
 
-                    console.log(err);
+                    // console.log(err);
 
                     return res.send({
                         method: 'POST',
                         route: '/api/v1/register',
-                        message: 'Has been an error.',
-                        err: err
+                        message: 'Has been an error with the database.',
+                        response: err
                     });
                 }
+                // no database's mistakes
 
                 if (result.insertId !== 0 || result.warningStatus !== 0) {
 
-                    console.log('user couldn\'t be created: ' + result);
-
-                    return res.send({ message: 'user couldn\'t be created. try again' });
+                    // console.log(result);
+                    
+                    return res.send({
+                        method: 'POST',
+                        route: '/api/v1/register',
+                        message: 'user couldn\'t be inserted into the database',
+                        response: result
+                    });
                 }
-                
-                console.log('User ' + user.username + ' created successfully.');
+                // user created successfully
+
                 return res.status(200);
-            })
+            });
             
-            res.send({ message: 'User created successfully. Redirect to login page.' });
+            res.send({
+                method: 'POST',
+                route: '/api/v1/register',
+                message: 'User created successfully. Redirect to login page.',
+                response: 'OK.'
+            });
             
         } catch (e) {
-            console.log(e);
 
-            return res.send({ err: e });
+            // console.log(e);
+
+            return res.send({
+                method: 'POST',
+                route: '/api/v1/register',
+                message: 'Has been an error in register route.',
+                response: e
+            });
         }
     } else {
-        console.log('req.body is empty or doesn\'t exists: ' + req.body);
         
-        return res.send({ message: 'req.body is empty or doesn\'t exists' });
+        // console.log(req.body);
+        
+        return res.send({
+            method: 'POST',
+            route: '/api/v1/register',
+            message: 'Some field is empty.',
+            response: req.body
+        });
     }
 }
 
@@ -72,74 +95,112 @@ exports.login = async (req, res) => {
                 result = result[0];
                 
                 if (err) {
-                    console.log(err)
-                    return res.send({ err: err });
+
+                    // console.log(err);
+
+                    return res.send({
+                        method: 'POST',
+                        route: '/api/v1/login',
+                        message: 'Has been an error with the database.',
+                        response: err
+                    });
                 }
-                // no server's mistakes
+                // no database's mistakes
 
                 if (!result) {
-                    console.log('user doesn\'t exists: ' + result)
+
+                    // console.log(result)
                     
-                    return res.send({ message: 'user doesn\'t exists. try again' });
+                    return res.send({
+                        method: 'POST',
+                        route: '/api/v1/login',
+                        message: 'user doesn\'t exists',
+                        response: result
+                    });
                 }
-                // result exists
+                // result (user) exists
                 
                 if (!(await bcryptHelpers.match(userRequested.password, result.password))) {
-                    console.log(`Passwords don\'t match: -string insert-: ${userRequested.password} and -password saved-: ${result.password}`)
+                    
+                    // console.log(userRequested.password + '!==' + result.password);
 
-                    return res.send({ message: 'Incorrect password. Try again.' });
+                    return res.send({
+                        method: 'POST',
+                        route: '/api/v1/login',
+                        message: 'Incorrect password.',
+                        response: userRequested.password
+                    });
                 }
                 // user logged
-                
-                // const userId = result.user_id;
+            
+                return result
+            });
 
-                const user = {
-                    username: result.username,
-                    email: result.email
-                };
-                
-                const userPrefix = result.user_id.substring(0, 2); // value = 'U-' for users
-                
-                const authorizationToken = await jwtHelpers.generateToken({
-                    content: userPrefix
-                }, env.JWT_SECRET, {
-                    expiresIn: '7d'
-                });
 
-                const authenticationToken = await jwtHelpers.generateToken({
-                    content: user
-                }, env.JWT_SECRET, {
-                    expiresIn: '7d'
-                });
+            const userPrefix = result.user_id.substring(0, 2);
 
-                // console.log(authorizationToken)
+            const user = {
+                username: result.username,
+                email: result.email
+            };
 
-                const nDays = 7;
-                const cookiesExpires = dateHelpers.newExpireDate(nDays);
-                const cookiesOptions = {
-                    expires: cookiesExpires,
-                    httpOnly: true
-                }
+            
+            const authorizationToken = await jwtHelpers.generateToken({
+                content: userPrefix
+            }, env.JWT_SECRET, {
+                expiresIn: '7d'
+            });
 
-                res.cookie('auth_e', authenticationToken, {
-                    expires: cookiesExpires,
-                    httpOnly: false
-                });
-                res.cookie('auth_o', authorizationToken, cookiesOptions);
-                res.cookie('logged', 'true', cookiesOptions) // false authorization cookie
+            const authenticationToken = await jwtHelpers.generateToken({
+                content: user
+            }, env.JWT_SECRET, {
+                expiresIn: '7d'
+            });
 
-                // res.redirect('dash')
-                res.send({ message: 'user logged. Redirect to dash.' });
+
+            const nDays = 7;
+            const cookiesExpires = dateHelpers.newExpireDate(nDays);
+            const cookiesOptions = {
+                expires: cookiesExpires,
+                httpOnly: true
+            };
+
+            res.cookie('auth_e', authenticationToken, {
+                expires: cookiesExpires,
+                httpOnly: false
+            });
+            res.cookie('auth_o', authorizationToken, cookiesOptions);
+            res.cookie('logged', 'true', cookiesOptions); // false authorization cookie
+
+
+            res.status(200).send({
+                method: 'POST',
+                route: '/api/v1/login',
+                message: 'user logged successfully. Redirect to dashboard.',
+                response: 'OK.'
             });
 
         } catch (e) {
-            console.log(e);
-            return res.send({ err: e });
+
+            // console.log(e);
+            
+            return res.send({
+                method: 'POST',
+                route: '/api/v1/login',
+                message: 'Has been an error in login route.',
+                response: e
+            });
         }
     } else {
-        console.log('req.body doesn\'t exists or is empty: ' + req.body)
 
-        return res.send({ message: 'req.body doesn\'t exists or is empty. Redirect to login page' });
+        // console.log(req.body);
+
+        return res.send({
+            method: 'POST',
+            route:'/api/v1/login',
+            message: 'Incorrect data or user doesn\'t exists.',
+            response: req.body
+        });
     }
 }
 
@@ -150,11 +211,19 @@ exports.logout = async(req, res) => {
         res.clearCookie('auth_e');
         res.clearCookie('logged');
         
-        // return res.redirect('/index/club')
-        return res.send({message: 'user logged out. Redirect to index.'})
+        return res.status(200).send({
+            method: 'GET',
+            route: '/api/v1/logout',
+            message: 'user logged out.',
+            response: 'OK.'
+        });
     }
 
-    // res.redirect('login')
-    res.send({message: 'Redirect to login page.'})
+    res.send({
+        method: 'GET',
+        route: '/api/v1/logout',
+        message: 'This user isn\'t logged in.',
+        response: ''
+    });
 }
 

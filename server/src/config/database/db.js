@@ -1,3 +1,4 @@
+const { error } = require('console');
 const mysql = require('mysql2');
 const { promisify } = require('util');
 
@@ -15,13 +16,13 @@ const pool = mysql.createPool({
 pool.getConnection((err, conn) => {
     if (err) {
         if (err.code === 'PROTOCOL_CONNECTION_LOST') {
-            console.log('DATABASE CONNECTION WAS CLOSED');
+            console.error('DATABASE CONNECTION WAS CLOSED');
         }
         if (err.code === 'ER_CONN_COUNT_ERROR') {
-            console.log('DATABASE HAS TOO MANY CONNECTIONS');
+            console.error('DATABASE HAS TOO MANY CONNECTIONS');
         }
         if (err.code === 'ECONNREFUSED') {
-            console.log('DATABASE CONNECTION WAS REFUSED');
+            console.error('DATABASE CONNECTION WAS REFUSED');
         }
     }
 
