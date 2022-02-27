@@ -1,6 +1,5 @@
 // personal libs
 const conn = require('../../../config/database/db');
-// const env = require('../../config/env');
 const env = require('../../../config/env');
 
 //helpers
@@ -9,7 +8,7 @@ const bcryptHelpers = require('../helpers/bcryptjs.helper.js');
 const dateHelpers = require('../helpers/date.helper');
 
 
-exports.signup = async (req, res) => {
+exports.register = async (req, res) => {
     if (req.body) {
         try {
             const user = {
