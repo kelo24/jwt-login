@@ -10,15 +10,6 @@ const { isAuthenticated, isNotAuthenticated } = require('../middlewares/auth.mid
 const authController = require('../controllers/auth.controller');
 
 // GET
-router.get('/login', isNotAuthenticated, (req, res) => {
-
-    res.send({
-        method: 'GET',
-        route: '/login',
-        message: 'Render login.'
-    });
-}); // login
-
 router.get('/register', isNotAuthenticated, (req, res) => {
 
     res.send({
@@ -27,6 +18,15 @@ router.get('/register', isNotAuthenticated, (req, res) => {
         message: 'Render register.'
     });
 }); // register
+
+router.get('/login', isNotAuthenticated, (req, res) => {
+
+    res.send({
+        method: 'GET',
+        route: '/login',
+        message: 'Render login.'
+    });
+}); // login
 
 router.get('/dashboard', isAuthenticated, (req, res) => {
 
