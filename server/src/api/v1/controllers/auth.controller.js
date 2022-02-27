@@ -23,9 +23,15 @@ exports.register = async (req, res) => {
 
             conn.query('INSERT INTO USERS SET ?', { name: user.name, username: user.username, email: user.email, password: passwordEncrypted }, (err, result) => {
                 if (err) {
-                    console.log(err)
 
-                    return res.send({ err: err });
+                    console.log(err);
+
+                    return res.send({
+                        method: 'POST',
+                        route: '/api/v1/register',
+                        message: 'Has been an error.',
+                        err: err
+                    });
                 }
 
                 if (result.insertId !== 0 || result.warningStatus !== 0) {
