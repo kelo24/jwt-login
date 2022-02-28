@@ -13,7 +13,10 @@ const env = {
     SERVER_URL: process.env.SERVER_URL,
 
     // JWT
-    JWT_SECRET: process.env.JWT_SECRET
+    JWT_SECRET: process.env.JWT_SECRET,
+
+    // MORGAN
+    MORGAN_FORMAT: process.env.MORGAN_FORMAT
 }
 
 module.exports = env
