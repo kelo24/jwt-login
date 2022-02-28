@@ -9,7 +9,8 @@ router.get('/', (req, res) => {
     res.send({
         method: 'GET',
         route: '/api/v1',
-        message: 'Welcome to main page.'
+        message: 'Welcome to main page.',
+        response: 'OK.'
     });
 
 });
