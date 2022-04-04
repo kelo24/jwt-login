@@ -1,34 +1,57 @@
-.main-page-container {
+.features-mainpage-container {
     padding: 10px 15%;
     text-align: center;
 }
 
-.About-card-mainpage-container{
-    text-align: center;
-    padding-bottom: 29px;
-}
-.About-card-mainpage-background{
+.mainpage-desc-background{
     background-color: rgb(30, 30, 235);
     color: white;
     padding-top: 10px;
 }
 
-.landing-page-text-container {
-    padding-bottom: 50px;
-}
-
-.image-landingpage-container{
-    max-width: 50%;
+.mainpage-desc-container{
+    text-align: center;
+    padding-bottom: 29px;
 }
 
 .content-mainpage {
     padding-bottom: 100px;
 }
 
+.mainpage-text-container {
+    padding-bottom: 50px;
+}
 
-@media screen and (max-width:1200px) {
-    .main-page-container {
-        padding: 10px 5%;
+.image-mainpage{
+    max-width: 50%;
+}
+
+.image-mainpage-background {
+    background-image: url(../img/Landing_page_img.png);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: rgb(64, 140, 255);
+    min-height: 650px;
+    margin: 0;
+}
+
+.gradient-mainpage-background {
+    background: linear-gradient(to right top, rgba(39, 39, 39, 0.932) 50%, rgba(0, 0, 0, 0) 50%);
+    min-height: 650px;
+}
+
+.text-mainpage-container {
+    color: white;
+    display: block;
+    padding-top: 225px;
+    padding-left: 15%;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+@media screen and (max-width:700px) {
+    .text-mainpage-container {
+        padding-left: 0;
         text-align: center;
     }
 }

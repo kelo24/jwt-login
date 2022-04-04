@@ -9,8 +9,8 @@ export default function Footer() {
                 <h3>Club de informatica</h3>
             </div>
                 <div className="footer-container-items">
-                    <Link to="/terms" className="terms-footer">Terminos del servicio</Link><br></br>
-                    <Link to="/privacy" className="privacy-footer">Politica de privacidad</Link>
+                    <Link to="/terms">Terminos del servicio</Link><br></br>
+                    <Link to="/privacy">Politica de privacidad</Link>
                 </div>
         </footer>
     )

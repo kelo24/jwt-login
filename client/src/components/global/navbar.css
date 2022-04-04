@@ -7,22 +7,22 @@
     box-shadow: 0px 0px 20px var(--main-color-shadows);
     color: var(--main-color-text);
 }
-.main-text{
+.logo-container{
     color: var(--main-color-text);
     text-decoration: none;
 }
-.items-container {
+.items-nav-container {
     display: flex;
     justify-content: flex-end;
     list-style: none;
     width: 80%;
 }
 
-.galery,
-.classes,
-.about,
-.signup,
-.register {
+.nav-galery,
+.nav-classes,
+.nav-about,
+.nav-signup,
+.nav-register {
     text-decoration: none;
     white-space: nowrap;
     color: var(--main-color-text);
@@ -56,11 +56,11 @@
         width: 100%;
         height: auto;
     }
-    .items-container {
+    .items-nav-container {
         display: none;
     }
 
-    .items-container-mobile{
+    .items-nav-container-mobile{
         position: absolute;
         display: block;
         list-style: none;
@@ -70,11 +70,11 @@
         top: 59px;
         box-shadow: 0px 20px 20px var(--main-color-shadows);
     }
-    .galery,
-    .classes,
-    .about,
-    .signup,
-    .register {
+    .nav-galery,
+    .nav-classes,
+    .nav-about,
+    .nav-signup,
+    .nav-register {
         color: var(--main-color-text);
         text-align: left;
     }

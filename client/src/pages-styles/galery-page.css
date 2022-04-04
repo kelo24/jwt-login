@@ -9,7 +9,7 @@
     padding: 10px 8%;
 }
 
-.cards-holder {
+.cards-galery-holder {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
 }
@@ -20,14 +20,14 @@
     background-repeat: no-repeat;
     min-height: 500px;
 }
-.text-position-universal {
+.text-desc-galery {
     color: white;
     padding-top: 50px;
     text-align: center;
 }
 
 @media (max-width: 900px) {
-    .cards-holder{
+    .cards-galery-holder{
         display: initial;
     }
 }
