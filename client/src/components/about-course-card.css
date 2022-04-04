@@ -1,0 +1,33 @@
+.about-class-container {
+    background-color: lightgray;
+    padding: 25px;
+}
+
+.card-class-about {
+    border: 1px solid lightgray;
+    border-radius: 10px;
+    background-color: white;
+    padding: 10px;
+    box-shadow: 0px 0px 5px var(--main-color-shadows);
+}
+
+.text-desc-container {
+    display: flex;
+    align-items: center;
+    margin: 0;
+}
+
+.title-pos{
+    margin-right: auto;
+}
+
+@media screen and (max-width:900px) {
+    .text-desc-container {
+        display: initial;
+        text-align: center;
+    }
+    
+    .title-pos{
+        margin-right: 0;
+    }
+}

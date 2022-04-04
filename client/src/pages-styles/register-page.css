@@ -1,0 +1,13 @@
+.form-register-container {
+    padding-top: 250px;
+    padding-bottom: 250px;
+    text-align: center;
+}
+
+.name-register,
+.email-register,
+.password-register,
+.terms-checkbox {
+    margin-bottom: 15px;
+    border: 1px lightgray solid;
+}

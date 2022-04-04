@@ -1,0 +1,26 @@
+:root {
+    --main-color: white;
+    --main-color-text: rgb(25, 25, 25);
+    --main-color-shadows: rgba(0, 0, 0, 0.5);
+    --main-font:'Yantramanav', sans-serif;
+}
+
+body {
+    margin: 0;
+    font-family: var(--main-font);
+    font-weight: 300;
+}
+
+body::-webkit-scrollbar{
+    width: 10px;
+}
+body::-webkit-scrollbar-track{
+    background-color: rgb(226, 226, 226);
+}
+body::-webkit-scrollbar-thumb{
+    background-color: black;
+    border-radius: 10px;
+}
+body::-webkit-scrollbar-thumb:hover{
+    background-color: rgb(20, 20, 20);
+}

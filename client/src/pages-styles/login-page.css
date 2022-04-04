@@ -1,0 +1,15 @@
+.form-container {
+    padding-top: 250px;
+    padding-bottom: 250px;
+    text-align: center;
+}
+
+.form-email {
+    border: 1px lightgray solid;
+    margin-bottom: 10px;
+}
+
+.form-pass {
+    border: 1px lightgray solid;
+    margin-bottom: 10px;
+}

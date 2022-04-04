@@ -1,0 +1,40 @@
+.about-container {
+    text-align: center;
+    padding: 10px;
+}
+
+.about-content {
+    margin-right: 25%;
+    margin-left: 25%;
+}
+
+.about-content-container{
+    text-align: center;
+    padding: 5px;
+    background-color: lightgrey;
+}
+
+.about-cards-container{
+    padding: 0 8%;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+.maincontent-container-about{
+    background-image: url(../img/About_page_placeholder_2.png);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: rgb(182, 182, 255);
+    min-height: 500px;
+}
+.text-position-universal {
+    padding-top: 50px;
+    text-align: center;
+}
+
+
+@media screen and (max-width:900px) {
+    .about-cards-container{
+        display: initial;
+    }
+}
