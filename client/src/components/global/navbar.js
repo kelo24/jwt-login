@@ -1,5 +1,6 @@
 import {Link} from "react-router-dom"
 import React, { useState } from "react"
+import { HiOutlineMenu } from "react-icons/hi"
 import ImgLogo from "../../img/LogoClub.png"
 import "./navbar.css"
 
@@ -21,7 +22,7 @@ export default function Navbar() {
                 <Link to="/register" className="nav-register"><h5>Registrate</h5></Link>
             </ul>
             <button className="mobile-menu-icon" onClick={() => setmobiletoggle(!mobiletoggle)}>
-                Menu
+                <HiOutlineMenu />
             </button>
         </nav>
     </div>
