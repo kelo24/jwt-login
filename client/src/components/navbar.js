@@ -1,0 +1,19 @@
+import { BsList } from "react-icons/bs"
+import WebpageLogo from "../img/LogoClub.png"
+import { Link } from "react-router-dom"
+import React from "react"
+import "./navbar.css"
+
+export default function Navbar() {
+    return (
+        <nav className="nav-container">
+            <Link to="/"><img src={WebpageLogo} alt="Logo" width="40px" height="45px"></img></Link>
+            <ul>
+                <li><Link to="/cursos">Cursos</Link></li>
+                <li><Link to="/galeria">Proyectos</Link></li>
+                <li><Link to="/about">Nosotros</Link></li>
+            </ul>
+            <button aria-label="navigation-button" className="mobile-nav-button"><BsList /></button>
+        </nav>
+    )
+}

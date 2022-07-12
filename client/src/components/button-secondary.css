@@ -1,0 +1,13 @@
+.button-secondary {
+    padding: 8px;
+    font-weight: bold;
+    background-color: var(--main-color);
+    border: none;
+    color: white;
+    border-radius: 2px;
+    transition: 0.1s;
+}
+
+.button-secondary:hover {
+    cursor: pointer;
+}

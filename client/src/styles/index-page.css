@@ -1,0 +1,148 @@
+.image-mainpage-background {
+    background-image: url(../img/Landingpagemainimg.webp);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: rgb(64, 140, 255);
+    min-height: 650px;
+    max-height: 650px;
+}
+
+.index-features-container {
+    background-color: var(--main-color);
+    color: white;
+    padding-top: 50px;
+    padding-bottom: 50px;
+    padding-inline: var(--global-padding);
+    text-align: center;
+}
+
+.index-features-title-container {
+    padding-bottom: 50px;
+}
+
+.index-features {
+    columns: 3;
+}
+
+.index-features>div {
+    padding-inline: 30px;
+}
+
+.index-features>div:not(:last-child) {
+    border-right: 1px solid black;
+}
+
+.index-features>div>h1 {
+    padding-bottom: 20px;
+}
+
+.index-content {
+    padding-inline: var(--global-padding);
+    columns: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.index-text-container>Button {
+    margin-top: 20px;
+}
+
+.index-content>img {
+    padding-top: 200px;
+    padding-bottom: 200px;
+    max-height: 550px;
+}
+
+.index-text-container {
+    padding-right: 20%;
+}
+
+.gradient-mainpage-background {
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.6) 40%, rgba(0, 0, 0, 0)40%);
+    min-height: 650px;
+}
+
+.text-mainpage-container {
+    color: white;
+    padding-top: 225px;
+    padding-inline: var(--global-padding);
+    font-size: 20px;
+    text-align: left;
+    max-width: 20%;
+}
+
+
+.text-mainpage-container>a {
+    display: inline-block;
+    margin-top: 30px;
+    box-shadow: 0px 0px 10px 2px rgba(0, 0, 0, 0.2);
+}
+
+.text-mainpage-container>div {
+    padding-top: 20px;
+}
+
+.text-mainpage-container>div>a:not(:last-child) {
+    padding-right: 20px;
+}
+
+@media screen and (max-width:1300px) {
+
+    .index-content>* {
+        text-align: center;
+    }
+
+    .index-content {
+        columns: initial;
+        display: initial;
+    }
+
+    .index-content>img {
+        display: block;
+        margin-inline: auto;
+        max-height: 300px;
+        padding-top: 30px;
+        padding-bottom: 200px;
+    }
+
+    .index-text-container {
+        padding-inline: var(--global-padding);
+        padding-top: 30px;
+        padding-bottom: 30px;
+    }
+
+}
+
+@media screen and (max-width:1150px) {
+
+    .gradient-mainpage-background {
+        background: none;
+        background-color: rgba(0, 0, 0, 0.6);
+    }
+
+    .text-mainpage-container {
+        text-align: center;
+        max-width: none;
+    }
+
+
+    .index-features {
+        columns: initial;
+    }
+
+    .index-features>div {
+        padding-inline: initial;
+    }
+
+    .index-features>div:not(:last-child) {
+        border-right: initial;
+    }
+
+    .index-features>div>p {
+        padding-bottom: 50px;
+    }
+
+
+
+}

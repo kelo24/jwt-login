@@ -1,4 +1,11 @@
-.about-desc-container{
+.imagehero-aboutpage {
+    background-image: url(../img/About_page_placeholder_2.png);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: rgb(182, 182, 255);
+}
+
+.about-desc-container {
     text-align: center;
     padding: 5px;
     background-color: lightgrey;
@@ -14,19 +21,12 @@
     padding: 10px;
 }
 
-.about-cards-container{
+.about-cards-container {
     padding: 0 8%;
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
 }
 
-.heroimage-container-about{
-    background-image: url(../img/About_page_placeholder_2.png);
-    background-position: center;
-    background-repeat: no-repeat;
-    background-color: rgb(182, 182, 255);
-    min-height: 500px;
-}
 .text-hero-about {
     padding-top: 50px;
     text-align: center;
@@ -34,7 +34,7 @@
 
 
 @media screen and (max-width:900px) {
-    .about-cards-container{
+    .about-cards-container {
         display: initial;
     }
 }

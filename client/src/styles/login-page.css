@@ -13,3 +13,11 @@
     border: 1px lightgray solid;
     margin-bottom: 10px;
 }
+
+/* Temporal classes */
+
+.serverconnectioncheck-container {
+    border: 2px solid black;
+    min-height: 100px;
+    padding: 15px;
+}

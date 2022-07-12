@@ -1,0 +1,27 @@
+.hero-text-bg {
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.6) 40%, rgba(0, 0, 0, 0)40%);
+    min-height: 650px;
+    max-height: 650px;
+}
+
+.text-hero-container {
+    color: white;
+    padding-top: 250px;
+    padding-inline: var(--global-padding);
+    font-size: 20px;
+    text-align: left;
+    max-width: 20%;
+}
+
+@media screen and (max-width:1350px) {
+
+    .hero-text-bg {
+        background: none;
+        background-color: rgba(0, 0, 0, 0.6);
+    }
+
+    .text-hero-container {
+        text-align: center;
+        max-width: none;
+    }
+}

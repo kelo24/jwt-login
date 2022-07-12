@@ -1,0 +1,13 @@
+.button {
+    padding: 8px;
+    font-weight: bold;
+    background-color: white;
+    color: var(--main-color);
+    border: none;
+    border-radius: 2px;
+    transition: 0.1s;
+}
+
+.button:hover {
+    cursor: pointer;
+}
