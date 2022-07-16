@@ -8,7 +8,7 @@ export default function Footer() {
             <footer className="footer-container">
                 <div>
                     <p><strong>Club de informatica</strong></p>
-                    <p className="version-string">Esta ejecutando la version <strong> 0.2.1 alpha </strong></p>
+                    <p className="version-string">Esta ejecutando la version <strong> 0.2.2 alpha </strong></p>
                 </div>
                 <div className="footer-items">
                     <Link to="/terms">Terminos del servicio</Link>
